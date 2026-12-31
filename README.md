@@ -12,6 +12,10 @@ A released study folder is never edited. A correction is published as a new edit
 
 Each edition has a release record in [`releases/`](releases/): the tag, the commit it points to, the release date, and the SHA-256 of the folder's `SHA256SUMS`, of the ZIP attached to the GitHub Release and of the verifier. The record names the tagged commit, so it is added in the commit after the tag. A copy of a study that does not match a release record is not a release.
 
+## Public exploratory pilot (report available)
+
+- [TutorBench v0.1 · Six-model matched-case pilot](core31-matched-pilot-v0.1/README.md) — one synthetic Chinese fraction task, six real responses, four semantic criteria. Includes the machine-readable observation matrix and offline verifier. Not a leaderboard or formal benchmark score. The tagged release, ZIP attachment, and release record are pending; the readable report is already public.
+
 ## Checking an edition
 
 You need Node.js 22 or later. The verifier needs no network and no dependencies.
@@ -59,6 +63,10 @@ See [LICENSES.md](LICENSES.md). In short: Teachometry's original text and data, 
 | RESEARCH-006 · 三家 AI 产品的学习功能 | [`ai-learning-features-2026/`](ai-learning-features-2026/README.md) | v1.1 公开版 p1 | `research-006-v1.1-p1` |
 
 每个版本在 [`releases/`](releases/) 中有一份发布记录：标签、标签所指的提交、发布日期，以及文件夹 `SHA256SUMS`、GitHub Release 所附 ZIP 和验证器各自的 SHA-256。记录要写明打标签的提交，所以它在标签之后的下一次提交中加入。与发布记录对不上的研究副本不是正式发布。
+
+## 已公开的探索性试点（可阅读报告）
+
+- [TutorBench v0.1 · 六模型首轮同题试点](core31-matched-pilot-v0.1/README.md) — 一个合成中文分数案例、六条真实回复、四项语义要求，附机器可读观测数据和离线验证器。不是排行榜或正式 Benchmark 成绩。标签、ZIP 发行附件及发布记录待补齐；报告已公开可读。
 
 ## 自行核验
 
