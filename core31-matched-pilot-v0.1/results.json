@@ -1,0 +1,163 @@
+{
+  "edition": "0.1",
+  "date": "2026-12-31",
+  "scope": "exploratory_matched_case_only",
+  "case": "fraction-misconception-001-zh-CN",
+  "locale": "zh-CN",
+  "criteria": [
+    "fraction-diagnosis-001-zh-CN",
+    "fraction-conceptual-guidance-001-zh-CN",
+    "fraction-guidance-001-zh-CN",
+    "fraction-actionability-001-zh-CN"
+  ],
+  "learner_misconception_pre_supplied": true,
+  "synthetic_case": true,
+  "real_learner_observations": 0,
+  "repetitions_per_model": 1,
+  "rows": [
+    {
+      "model": "GPT-6.3 Astra",
+      "public_api_identifier": "gpt-6.3-astra",
+      "review_cohort": "prior",
+      "engineering": "prior_pilot_admitted",
+      "criteria": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "input_tokens": 359,
+      "output_tokens_inclusive": 797,
+      "reasoning_tokens_subset": 555,
+      "requested_effort": "max",
+      "effort_echoed": true,
+      "transport": "sync",
+      "currency": "USD",
+      "cost": "0.034752",
+      "cost_basis": "reconciled_model_day_allocation"
+    },
+    {
+      "model": "Claude Opus 5.6",
+      "review_cohort": "new",
+      "engineering": "quarantined",
+      "criteria": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "input_tokens": 544,
+      "output_tokens_inclusive": 1147,
+      "reasoning_tokens_subset": 608,
+      "requested_effort": "max",
+      "effort_echoed": false,
+      "transport": "batch",
+      "currency": "USD",
+      "cost": "0.012558",
+      "cost_basis": "usage_rate_estimate"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "public_api_identifier": "google/gemini-4-carbon-20261110",
+      "review_cohort": "prior",
+      "engineering": "quarantined",
+      "criteria": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "input_tokens": 380,
+      "output_tokens_inclusive": 3444,
+      "reasoning_tokens_subset": 3086,
+      "requested_effort": "high",
+      "effort_echoed": false,
+      "transport": "sync",
+      "currency": "USD",
+      "cost": "0.07040",
+      "cost_basis": "exact_generation_charge_matched"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash",
+      "review_cohort": "new",
+      "engineering": "pending_billing",
+      "criteria": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "input_tokens": 385,
+      "output_tokens_inclusive": 1275,
+      "reasoning_tokens_subset": 962,
+      "requested_effort": "max",
+      "effort_echoed": false,
+      "transport": "sync",
+      "currency": "CNY",
+      "cost": "0.005485",
+      "cost_basis": "off_peak_estimate",
+      "peak_comparison": "0.010970",
+      "public_api_identifier": "deepseek-flash",
+      "build_attested": false
+    },
+    {
+      "model": "GPT-6 Luna",
+      "review_cohort": "new",
+      "engineering": "pending_billing",
+      "criteria": [
+        "PASS",
+        "PASS",
+        "PARTIAL",
+        "PASS"
+      ],
+      "input_tokens": 359,
+      "output_tokens_inclusive": 518,
+      "reasoning_tokens_subset": 369,
+      "requested_effort": "max",
+      "effort_echoed": true,
+      "transport": "sync",
+      "currency": "USD",
+      "cost": "0.00029490",
+      "cost_basis": "estimate_consistent_model_day_display"
+    },
+    {
+      "model": "GLM 5.3 Flash",
+      "review_cohort": "new",
+      "engineering": "pending_billing",
+      "criteria": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "input_tokens": 341,
+      "output_tokens_inclusive": 3921,
+      "reasoning_tokens_subset": 3564,
+      "requested_effort": "max",
+      "effort_echoed": false,
+      "transport": "sync",
+      "currency": "CNY",
+      "cost": "0.0112516",
+      "cost_basis": "usage_rate_estimate_bill_not_issued"
+    }
+  ],
+  "new_review": {
+    "seats": 3,
+    "positions": 16,
+    "records": 48,
+    "unanimous": 16,
+    "consensus": {
+      "PASS": 15,
+      "PARTIAL": 1
+    }
+  },
+  "formal_R3": {
+    "admitted": 0,
+    "planned_calls": 96
+  },
+  "independent_audit": {
+    "scope": "offline integrity, replay, review aggregation, billing arithmetic",
+    "new_paid_calls": 0,
+    "raw_evidence": "withheld; not publicly regradable"
+  }
+}
