@@ -9,12 +9,13 @@ A released study folder is never edited. A correction is published as a new edit
 | Study | Folder | Edition | Tag |
 |---|---|---|---|
 | RESEARCH-006 · Learning features in three AI products | [`ai-learning-features-2026/`](ai-learning-features-2026/README.md) | v1.1 public edition p1 | `research-006-v1.1-p1` |
+| RESEARCH-009 · TutorBench six-model matched-case pilot | [`core31-matched-pilot-v0.1/`](core31-matched-pilot-v0.1/README.md) | v0.1 exploratory pre-release | [`core31-matched-pilot-v0.1`](https://github.com/shuangyan123/research/releases/tag/core31-matched-pilot-v0.1) |
 
 Each edition has a release record in [`releases/`](releases/): the tag, the commit it points to, the release date, and the SHA-256 of the folder's `SHA256SUMS`, of the ZIP attached to the GitHub Release and of the verifier. The record names the tagged commit, so it is added in the commit after the tag. A copy of a study that does not match a release record is not a release.
 
-## Public exploratory pilot (report available)
+## Exploratory pilot (public pre-release)
 
-- [TutorBench v0.1 · Six-model matched-case pilot](core31-matched-pilot-v0.1/README.md) — one synthetic Chinese fraction task, six real responses, four semantic criteria. Includes the machine-readable observation matrix and offline verifier. Not a leaderboard or formal benchmark score. The tagged release, ZIP attachment, and release record are pending; the readable report is already public.
+- [TutorBench v0.1 · Six-model matched-case pilot](core31-matched-pilot-v0.1/README.md) — one synthetic Chinese fraction task, six real responses, four semantic criteria. Includes the machine-readable observation matrix and offline verifier. Not a leaderboard or formal benchmark score. [Published pre-release](https://github.com/shuangyan123/research/releases/tag/core31-matched-pilot-v0.1) · [Release record](releases/core31-matched-pilot-v0.1.json). The ZIP's expected digest is from the locally verified package; independent remote byte comparison is pending.
 
 ## Checking an edition
 
@@ -22,13 +23,13 @@ You need Node.js 22 or later. The verifier needs no network and no dependencies.
 
 1. Download the ZIP from the edition's GitHub Release, and compare its SHA-256 with `zip_sha256` in the release record.
 2. Unpack it into an empty folder.
-3. Take `tools/archive-evidence/verify-template.mjs` at the commit the record names, compare its SHA-256 with `verifier_sha256`, and run it from outside the study:
+3. Take the verifier at the tagged commit named in the record: `verifier_path` when present, otherwise `tools/archive-evidence/verify-template.mjs`. Compare its SHA-256 with `verifier_sha256` and run it from outside the study. For RESEARCH-006:
 
 ```sh
 node verify-template.mjs --study <unpacked folder>/ai-learning-features-2026 --expect <sums_sha256 from the record>
 ```
 
-The verifier inside the study, `verification/verify.mjs`, is the same program byte for byte, but a copy shipped inside a package can only vouch for itself. The study's README explains each of the seven checks, the claims-table checker (`tools/claims/check-claims.mjs`) and the independent Python recount in `reproduce/`.
+For the Core31 pilot, use its tagged `core31-matched-pilot-v0.1/verification/verify.mjs` with `--study <unpacked folder>/core31-matched-pilot-v0.1 --expect <sums_sha256 from the record>`. Each study's README describes its own checks. A verifier shipped inside a package alone cannot authenticate that package's origin.
 
 These checks show that the bytes are the ones released and that the published statistics follow from the published matrix. They are not a peer review, and they do not show that the coding or the conclusions are right.
 
@@ -61,12 +62,13 @@ See [LICENSES.md](LICENSES.md). In short: Teachometry's original text and data, 
 | 研究 | 文件夹 | 版本 | 标签 |
 |---|---|---|---|
 | RESEARCH-006 · 三家 AI 产品的学习功能 | [`ai-learning-features-2026/`](ai-learning-features-2026/README.md) | v1.1 公开版 p1 | `research-006-v1.1-p1` |
+| RESEARCH-009 · TutorBench 六模型同题试点 | [`core31-matched-pilot-v0.1/`](core31-matched-pilot-v0.1/README.md) | v0.1 探索性预发行版 | [`core31-matched-pilot-v0.1`](https://github.com/shuangyan123/research/releases/tag/core31-matched-pilot-v0.1) |
 
 每个版本在 [`releases/`](releases/) 中有一份发布记录：标签、标签所指的提交、发布日期，以及文件夹 `SHA256SUMS`、GitHub Release 所附 ZIP 和验证器各自的 SHA-256。记录要写明打标签的提交，所以它在标签之后的下一次提交中加入。与发布记录对不上的研究副本不是正式发布。
 
-## 已公开的探索性试点（可阅读报告）
+## 探索性试点（已公开预发行）
 
-- [TutorBench v0.1 · 六模型首轮同题试点](core31-matched-pilot-v0.1/README.md) — 一个合成中文分数案例、六条真实回复、四项语义要求，附机器可读观测数据和离线验证器。不是排行榜或正式 Benchmark 成绩。标签、ZIP 发行附件及发布记录待补齐；报告已公开可读。
+- [TutorBench v0.1 · 六模型首轮同题试点](core31-matched-pilot-v0.1/README.md) — 一个合成中文分数案例、六条真实回复、四项语义要求，附机器可读观测数据和离线验证器。不是排行榜或正式 Benchmark 成绩。[公开预发行版](https://github.com/shuangyan123/research/releases/tag/core31-matched-pilot-v0.1) · [发布记录](releases/core31-matched-pilot-v0.1.json)。ZIP 的预期摘要来自已核验的本地包；远端逐字节独立核对尚待完成。
 
 ## 自行核验
 
@@ -74,13 +76,13 @@ See [LICENSES.md](LICENSES.md). In short: Teachometry's original text and data, 
 
 1. 从该版本的 GitHub Release 下载 ZIP，把它的 SHA-256 与发布记录中的 `zip_sha256` 对照。
 2. 解压到一个空文件夹。
-3. 取出记录所指提交中的 `tools/archive-evidence/verify-template.mjs`，把它的 SHA-256 与 `verifier_sha256` 对照，然后在研究文件夹之外运行：
+3. 从记录所指标签提交取出核验器；有 `verifier_path` 时使用对应路径，否则用 `tools/archive-evidence/verify-template.mjs`。将其 SHA-256 与 `verifier_sha256` 对照，然后在研究文件夹之外运行。以 RESEARCH-006 为例：
 
 ```sh
 node verify-template.mjs --study <解压目录>/ai-learning-features-2026 --expect <记录中的 sums_sha256>
 ```
 
-研究文件夹里的 `verification/verify.mjs` 与它逐字节相同，但随包附带的验证器只能为自己作证。七项检查各查什么、论断表检查器（`tools/claims/check-claims.mjs`）以及 `reproduce/` 中的独立 Python 复算，见研究文件夹的 README。
+Core31 试点使用标签提交中的 `core31-matched-pilot-v0.1/verification/verify.mjs`，参数为 `--study <解压目录>/core31-matched-pilot-v0.1 --expect <记录中的 sums_sha256>`。各研究的 README 说明其自身核验步骤。随包附带的验证器无法独立认证该包的来源。
 
 这些检查说明字节与发布时一致、公布的统计能从公布的矩阵算出。它们不是同行评审，也不能说明编码或结论正确。
 
