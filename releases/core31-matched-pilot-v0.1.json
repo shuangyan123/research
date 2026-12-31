@@ -1,0 +1,20 @@
+{
+ "study": "core31-matched-pilot-v0.1",
+ "version": "v0.1",
+ "tag": "core31-matched-pilot-v0.1",
+ "commit": "deaccebc493dd0d63d0f413d95820e889ab489b7",
+ "sums_sha256": "7d705b9fa44956bc39da7df2b675141b764573902d7b098131bc4fa39f98225e",
+ "zip_name": "TutorBench-Core31-v0.1-PUBLICATION-CANDIDATE.zip",
+ "zip_sha256": "37a0ad89cfd92874cf2690b7d4358878f2bb75fd68e038a178836d992a3cd454",
+ "zip_bytes": 8850,
+ "verifier_sha256": "1ba7eb8630a094b46118e77ebb0316f523e41aa59aba03465a323fc1940c4c46",
+ "released": "2026-12-31",
+ "status": "current",
+ "prerelease": true,
+ "verifier_path": "core31-matched-pilot-v0.1/verification/verify.mjs",
+ "zip_verification": {
+  "local_source": "verified; hash, byte count and member manifest match",
+  "published_asset": "name and displayed size confirmed; remote byte-for-byte download check pending",
+  "zip_sha256_basis": "expected SHA-256 from locally verified source ZIP; also declared in Release notes"
+ }
+}
